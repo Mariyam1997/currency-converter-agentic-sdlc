@@ -15,7 +15,7 @@ Use the workflow defined in `SDLCWorkflowConfig.json` and execute every stage in
 5. Implementation
 6. Code Review
 7. Verification
-8. Pull Request
+8. GitHub Pull Request (`github-pull-request`)
 
 Do not skip, combine, or reorder stages. The orchestrator owns handoffs and must confirm the current stage's completion gate before moving forward.
 
@@ -46,7 +46,10 @@ Do not skip, combine, or reorder stages. The orchestrator owns handoffs and must
 
 - Design Review and Code Review are distinct gates; passing one does not satisfy the other.
 - Verification must evaluate acceptance criteria against evidence and list the exact checks run, not run, or blocked.
-- Pull Request preparation is the final stage. Creating/publishing a PR, pushing changes, or other repository side effects requires explicit authorization and a suitable integration. If unavailable, deliver a ready-to-use PR title and description and state that no PR was created.
+- `github-pull-request` is the final and only active PR-purpose stage. It replaces the legacy `pull-request` registration while preserving historical artifacts.
+- Creating/publishing a PR, pushing changes, or branch creation are separate repository side effects. Each requires a current, attributable, exact-scope authorization and suitable runtime capability; verification, draft preparation, or framework approval does not grant mutation permission.
+- Before each attempted side effect, revalidate repository/worktree state and the exact committed diff/gate identity. Stop on stale, mismatched, blocked, unknown, missing, or superseded evidence.
+- If repository context, capability, or authorization is unavailable, deliver a ready-to-use draft and state that no branch, push, or PR was created.
 
 ## Completion report
 

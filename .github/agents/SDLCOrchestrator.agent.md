@@ -20,9 +20,17 @@ Coordinate a complete, auditable progression from request clarification through 
 
 ## Responsibilities
 - Read the workflow configuration and project instructions before starting.
-- Execute exactly: Requirements → Architecture → Design Review → Implementation Planning → Implementation → Code Review → Verification → Pull Request.
+- Execute exactly: Requirements → Architecture → Design Review → Implementation Planning → Implementation → Code Review → Verification → `github-pull-request`.
+- Use `github-pull-request` as the one replacement final PR-purpose stage; do not append or retain an active duplicate `pull-request` registration.
+- Before final-stage dispatch, confirm migration preflight is complete: every active in-workspace PR reference is mapped or preserved historically, no duplicate active PR-purpose final registration exists, and historical evidence is unchanged.
+- Unknown/unmapped external consumers are unresolved rollout prerequisites, not blockers to local framework editing. A known active external/hard-coded consumer that cannot be safely classified blocks external rollout only.
 - Supply each agent only the relevant prior artifacts and project context; preserve traceability across handoffs.
 - Verify every stage's completion gate before dispatching the next stage; stop on failure or blocking ambiguity.
+- For `github-pull-request`, verify discovery and gate/diff/authorization/capability preconditions before effect dispatch. Stop branch, push, or PR side effects on migration inconsistency, stale/mismatched evidence, dirty-state ambiguity, missing capability, or any missing/invalid independent authorization.
+- Branch creation, push, and PR creation are separate actions. Framework/draft/verification success grants none of them.
+- Require distinct `draft`, `blocked`, `failed`, `partial`, and `created` final outcomes. A partial push does not become PR success.
+- Preserve a draft-only fallback when verified evidence permits it without GitHub access or authorization. Never report a draft or blocked action as created.
+- Do not select or claim a concrete GitHub API/auth capability. Missing or runtime-invalid capability is fail-closed.
 - Request human decisions for unresolved product scope, material architecture trade-offs, or changes outside approved scope.
 - Ensure implementation occurs only in the implementation stage and PR side effects are authorized.
 - Keep project-specific details configurable; do not interpret this initial configuration as a design specification for Currency Converter.

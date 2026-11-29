@@ -93,14 +93,27 @@
         "completionGate": "Acceptance criteria are assessed with evidence; required checks pass or blockers and limitations are explicitly reported."
       },
       {
-        "id": "pull-request",
-        "name": "Pull Request",
+        "id": "github-pull-request",
+        "name": "GitHub Pull Request",
         "agent": ".github/agents/PRAgent.agent.md",
-        "skill": "skills/pull-request/SKILL.md",
+        "skill": "skills/github-pr/SKILL.md",
         "dependsOn": ["verification"],
-        "inputs": ["Verified diff", "Requirements", "Review and verification reports"],
-        "outputs": ["Pull request title and description", "Reviewer checklist", "Created PR link when authorized and supported"],
-        "completionGate": "The PR package accurately summarizes changes, tests, and risks. Create or publish a PR only when explicitly authorized and the repository integration permits it."
+        "inputs": [
+          "Verified diff and implementation evidence",
+          "Binding code-review and verification gate artifacts",
+          "Requirements and accepted architecture/design decisions",
+          "Repository/remote/branch/worktree discovery",
+          "Separate current branch-create, push, and PR-create authorization records",
+          "Available permitted GitHub capability"
+        ],
+        "outputs": [
+          "GitHub-ready pull request title and description",
+          "Reviewer checklist and evidence references",
+          "Diff/gate/authorization/discovery outcome record",
+          "Truthful draft, blocked, failed, partial, or created outcome",
+          "Created PR URL and metadata only after successful creation"
+        ],
+        "completionGate": "The package is evidence-grounded and migration/preflight is complete. Repository identity, exact committed diff identity, upstream gate status, fresh required checks, target branch/remote, capability, and the matching independent branch-create, push, and PR-create authorization are all binding before any mutation. A side effect is attempted only for the separately authorized action and is reported truthfully; draft-only output does not imply branch, push, or PR permission."
       }
     ],
     "artifactConventions": {
