@@ -87,6 +87,7 @@ test("keeps each successful result's submitted context until another valid submi
     "#source-currency": new Element("USD"),
     "#target-currency": new Element("EUR"),
     "#swap-currencies": new Element(),
+    "#reset-converter": new Element(),
     "#amount-error": new Element(),
     "#conversion-result": new Element(),
     "#submitted-context": new Element(),
@@ -100,7 +101,9 @@ test("keeps each successful result's submitted context until another valid submi
   const context = vm.createContext({ document: document, Intl: Intl, navigator: { language: "en-US" } });
   vm.runInContext(source, context);
 
+  let submitCount = 0;
   function submit() {
+    submitCount += 1;
     let defaultPrevented = false;
     elements["#conversion-form"].listeners.submit({
       preventDefault: function () { defaultPrevented = true; }
@@ -133,6 +136,30 @@ test("keeps each successful result's submitted context until another valid submi
   assert.equal(elements["#amount-error"].hidden, true);
   assert.equal(elements["#submitted-context"].textContent, "Submitted: 50 EUR \u2192 USD");
   assert.equal(elements["#result-value"].textContent, "Result: $54.35");
+
+  elements["#amount"].value = "1.230";
+  submit();
+  assert.equal(elements["#amount-error"].hidden, false);
+  assert.equal(elements["#amount"].attributes["aria-invalid"], "true");
+  const submitsBeforeReset = submitCount;
+
+  elements["#reset-converter"].listeners.click();
+  assert.equal(elements["#amount"].value, "");
+  assert.equal(elements["#source-currency"].value, "USD");
+  assert.equal(elements["#target-currency"].value, "EUR");
+  assert.equal(elements["#amount-error"].textContent, "");
+  assert.equal(elements["#amount-error"].hidden, true);
+  assert.equal(elements["#amount"].attributes["aria-invalid"], "false");
+  assert.equal(elements["#submitted-context"].textContent, "");
+  assert.equal(elements["#result-value"].textContent, "");
+  assert.equal(elements["#conversion-result"].hidden, true);
+  assert.equal(submitCount, submitsBeforeReset);
+
+  elements["#amount"].value = "12";
+  submit();
+  assert.equal(elements["#submitted-context"].textContent, "Submitted: 12 USD \u2192 EUR");
+  assert.equal(elements["#result-value"].textContent, "Result: \u20ac11.04");
+  assert.equal(elements["#conversion-result"].hidden, false);
 });
 
 test("stores the approved USD-base rates and calculates all 25 currency pairs", function () {
@@ -209,6 +236,7 @@ test("provides labeled semantic controls, accessible states, and a responsive la
   }
   assert.match(html, /<form[^>]*novalidate/);
   assert.match(html, /id="swap-currencies" type="button"/);
+  assert.match(html, /<button[^>]*id="reset-converter" type="button" aria-label="Reset converter form and result">Reset<\/button>/);
   assert.match(html, /id="amount-error" role="alert"/);
   assert.match(html, /id="conversion-result"[^>]*aria-live="polite"/);
   assert.match(css, /@media \(max-width:/);

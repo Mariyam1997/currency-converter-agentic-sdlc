@@ -144,18 +144,39 @@ input[aria-invalid="true"] {
   background: #eaf0ff;
 }
 
-.convert-button {
+.form-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+}
+
+.convert-button,
+.reset-button {
   min-height: 3.25rem;
-  border: 0;
   border-radius: 0.65rem;
-  background: #254fae;
-  color: #fff;
   cursor: pointer;
   font-weight: 750;
 }
 
+.convert-button {
+  border: 0;
+  background: #254fae;
+  color: #fff;
+}
+
 .convert-button:hover {
   background: #1d418f;
+}
+
+.reset-button {
+  padding: 0 1.25rem;
+  border: 1px solid #c8d1df;
+  background: #f7f9fd;
+  color: #345fc0;
+}
+
+.reset-button:hover {
+  background: #eaf0ff;
 }
 
 .error-message {
