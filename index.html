@@ -61,7 +61,10 @@
 
           <p class="error-message" id="amount-error" role="alert" hidden></p>
 
-          <button class="convert-button" type="submit">Convert</button>
+          <div class="form-actions">
+            <button class="convert-button" type="submit">Convert</button>
+            <button class="reset-button" id="reset-converter" type="button" aria-label="Reset converter form and result">Reset</button>
+          </div>
         </form>
 
         <section class="result-panel" id="conversion-result" aria-labelledby="result-title" aria-live="polite" aria-atomic="true" hidden>

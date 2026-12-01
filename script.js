@@ -74,6 +74,7 @@ if (typeof document !== "undefined") {
   const sourceSelect = document.querySelector("#source-currency");
   const targetSelect = document.querySelector("#target-currency");
   const swapButton = document.querySelector("#swap-currencies");
+  const resetButton = document.querySelector("#reset-converter");
   const errorMessage = document.querySelector("#amount-error");
   const resultPanel = document.querySelector("#conversion-result");
   const submittedContext = document.querySelector("#submitted-context");
@@ -102,6 +103,17 @@ if (typeof document !== "undefined") {
     sourceSelect.value = targetSelect.value;
     targetSelect.value = previousSource;
     clearError();
+  });
+
+  resetButton.addEventListener("click", function () {
+    amountInput.value = "";
+    sourceSelect.value = "USD";
+    targetSelect.value = "EUR";
+    clearError();
+    submittedContext.textContent = "";
+    resultValue.textContent = "";
+    resultPanel.hidden = true;
+    currentResult = null;
   });
 
   form.addEventListener("submit", function (event) {
