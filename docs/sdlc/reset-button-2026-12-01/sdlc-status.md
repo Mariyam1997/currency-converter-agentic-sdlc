@@ -14,7 +14,7 @@
 | Implementation | Complete; changes and focused tests delivered | [implementation-summary.md](./implementation-summary.md); Reset control, state cleanup, responsive styling, and fake-DOM coverage implemented within approved plan |
 | Code Review | Complete; gate passed | [code-review.md](./code-review.md); approved, no blocking/high findings |
 | Verification | Complete; gate passed | [verification.md](./verification.md); all AC-1 through AC-6 and FR-1 through FR-4 verified; focused/full tests and `git diff --check` passed; browser smoke not performed |
-| GitHub Pull Request | In progress | PR package prepared; branch, commit, push, and PR side effects are explicitly authorized |
+| GitHub Pull Request | Created | [Pull Request #1](https://github.com/Mariyam1997/currency-converter-agentic-sdlc/pull/1); branch pushed and PR created successfully |
 
 ## Gate outcome
 
